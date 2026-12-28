@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.8)
+cmake_minimum_required(VERSION 3.10)
 project(dynamixel_servo_ros)
 
 if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
@@ -19,7 +19,7 @@ include_directories(
   ${dynamixel_workbench_INCLUDE_DIRS}
 )
 
-add_library(dynamixel_ros
+add_library(dynamixel_ros STATIC
   src/dynamixel_ros.cpp
   src/dynamixel_ctrl.cpp
 )
@@ -27,21 +27,21 @@ add_library(dynamixel_ros
 #   ${dynamixel_sdk_LIBRARIES}
 #   ${dynamixel_workbench_LIBRARIES}
 # )
-ament_target_dependencies(dynamixel_ros
-  rclcpp
-  std_msgs
-  dynamixel_sdk
-  dynamixel_workbench_toolbox
+target_link_libraries(dynamixel_ros
+  ${rclcpp_TARGETS}
+  ${std_msgs_TARGETS}
+  ${dynamixel_sdk_TARGETS}
+  ${dynamixel_workbench_toolbox_TARGETS}
 )
 
 add_executable(dynamixel_node
   nodes/dynamixel_node.cpp)
 
-ament_target_dependencies(dynamixel_node
-  rclcpp
-  std_msgs
-  dynamixel_sdk
-  dynamixel_workbench_toolbox
+target_link_libraries(dynamixel_node
+  ${rclcpp_TARGETS}
+  ${std_msgs_TARGETS}
+  ${dynamixel_sdk_TARGETS}
+  ${dynamixel_workbench_toolbox_TARGETS}
 )
 target_link_libraries(dynamixel_node
   dynamixel_ros
@@ -50,9 +50,9 @@ target_link_libraries(dynamixel_node
 
 add_executable(list_devices
   nodes/list_devices.cpp)
-ament_target_dependencies(list_devices
-  dynamixel_sdk
-  dynamixel_workbench_toolbox
+target_link_libraries(list_devices
+  ${dynamixel_sdk_TARGETS}
+  ${dynamixel_workbench_toolbox_TARGETS}
 )
 target_link_libraries(list_devices
   dynamixel_ros
